@@ -1,0 +1,3 @@
+# Is project ko koi external package nahi chahiye.
+# Sirf Python ka built-in sqlite3 use hota hai.
+# pip install karne ki zaroorat nahi hai.

@@ -1,0 +1,292 @@
+5 tables ban gayi: patients, doctors, appointments, medicines, bills
+Sample data insert ho gaya.
+
+============================================================
+DQL - Tamam patients
+------------------------------------------------------------
+SELECT * FROM patients
+
+OUTPUT:
+patient_id | patient_name | age | gender | phone
+1 | Ali | 25 | Male | 03001234567
+2 | Sara | 30 | Female | 03007654321
+3 | Ahmed | 40 | Male | 03111222333
+4 | Hina | 22 | Female | 03221234567
+(4 rows)
+
+============================================================
+DQL - Tamam doctors
+------------------------------------------------------------
+SELECT * FROM doctors
+
+OUTPUT:
+doctor_id | doctor_name | specialization | phone | fee
+1 | Dr Khan | Heart | 03001111111 | 2000
+2 | Dr Sara | Child Specialist | 03002222222 | 1500
+3 | Dr Ahmed | Bone | 03003333333 | 1800
+(3 rows)
+
+============================================================
+DQL - Age 25 se zyada
+------------------------------------------------------------
+SELECT * FROM patients WHERE age > 25
+
+OUTPUT:
+patient_id | patient_name | age | gender | phone
+2 | Sara | 30 | Female | 03007654321
+3 | Ahmed | 40 | Male | 03111222333
+(2 rows)
+
+============================================================
+DQL - Female patients
+------------------------------------------------------------
+SELECT * FROM patients WHERE gender = 'Female'
+
+OUTPUT:
+patient_id | patient_name | age | gender | phone
+2 | Sara | 30 | Female | 03007654321
+4 | Hina | 22 | Female | 03221234567
+(2 rows)
+
+============================================================
+DQL - Naam A se shuru
+------------------------------------------------------------
+SELECT * FROM patients WHERE patient_name LIKE 'A%'
+
+OUTPUT:
+patient_id | patient_name | age | gender | phone
+1 | Ali | 25 | Male | 03001234567
+3 | Ahmed | 40 | Male | 03111222333
+(2 rows)
+
+============================================================
+DQL - Age ke hisaab se order
+------------------------------------------------------------
+SELECT * FROM patients ORDER BY age ASC
+
+OUTPUT:
+patient_id | patient_name | age | gender | phone
+4 | Hina | 22 | Female | 03221234567
+1 | Ali | 25 | Male | 03001234567
+2 | Sara | 30 | Female | 03007654321
+3 | Ahmed | 40 | Male | 03111222333
+(4 rows)
+
+============================================================
+DQL - Fee zyada se kam
+------------------------------------------------------------
+SELECT * FROM doctors ORDER BY fee DESC
+
+OUTPUT:
+doctor_id | doctor_name | specialization | phone | fee
+1 | Dr Khan | Heart | 03001111111 | 2000
+3 | Dr Ahmed | Bone | 03003333333 | 1800
+2 | Dr Sara | Child Specialist | 03002222222 | 1500
+(3 rows)
+
+============================================================
+DQL - Sirf pehle 2 patients
+------------------------------------------------------------
+SELECT * FROM patients LIMIT 2
+
+OUTPUT:
+patient_id | patient_name | age | gender | phone
+1 | Ali | 25 | Male | 03001234567
+2 | Sara | 30 | Female | 03007654321
+(2 rows)
+
+============================================================
+DQL - Total patients
+------------------------------------------------------------
+SELECT COUNT(*) AS total_patients FROM patients
+
+OUTPUT:
+total_patients
+4
+(1 rows)
+
+============================================================
+DQL - Total bill amount
+------------------------------------------------------------
+SELECT SUM(amount) AS total_amount FROM bills
+
+OUTPUT:
+total_amount
+7800
+(1 rows)
+
+============================================================
+DQL - Average doctor fee
+------------------------------------------------------------
+SELECT AVG(fee) AS avg_fee FROM doctors
+
+OUTPUT:
+avg_fee
+1766.6666666666667
+(1 rows)
+
+============================================================
+DQL - Medicine min/max price
+------------------------------------------------------------
+SELECT MIN(price) AS min_price, MAX(price) AS max_price FROM medicines
+
+OUTPUT:
+min_price | max_price
+20 | 150
+(1 rows)
+
+============================================================
+DQL - Payment status count
+------------------------------------------------------------
+SELECT payment_status, COUNT(*) AS total FROM bills GROUP BY payment_status
+
+OUTPUT:
+payment_status | total
+Paid | 2
+Pending | 2
+(2 rows)
+
+============================================================
+DML - Patient phone update
+------------------------------------------------------------
+UPDATE patients SET phone = '03009998888' WHERE patient_id = 1
+
+OK - 1 row(s) affected
+
+============================================================
+DML - Doctor fee update
+------------------------------------------------------------
+UPDATE doctors SET fee = 2200 WHERE doctor_id = 1
+
+OK - 1 row(s) affected
+
+============================================================
+DML - Bill delete
+------------------------------------------------------------
+DELETE FROM bills WHERE bill_id = 4
+
+OK - 1 row(s) affected
+
+============================================================
+DQL - Update ke baad patients
+------------------------------------------------------------
+SELECT * FROM patients
+
+OUTPUT:
+patient_id | patient_name | age | gender | phone
+1 | Ali | 25 | Male | 03009998888
+2 | Sara | 30 | Female | 03007654321
+3 | Ahmed | 40 | Male | 03111222333
+4 | Hina | 22 | Female | 03221234567
+(4 rows)
+
+============================================================
+JOIN - Patient aur appointment
+------------------------------------------------------------
+SELECT patients.patient_name, appointments.appointment_date, appointments.status
+FROM patients
+INNER JOIN appointments ON patients.patient_id = appointments.patient_id
+
+OUTPUT:
+patient_name | appointment_date | status
+Ali | 2026-12-05 | Booked
+Sara | 2026-12-06 | Done
+Ahmed | 2026-12-07 | Booked
+Hina | 2026-12-08 | Cancelled
+(4 rows)
+
+============================================================
+JOIN - Doctor aur appointment
+------------------------------------------------------------
+SELECT doctors.doctor_name, appointments.appointment_date, appointments.status
+FROM doctors
+INNER JOIN appointments ON doctors.doctor_id = appointments.doctor_id
+
+OUTPUT:
+doctor_name | appointment_date | status
+Dr Khan | 2026-12-05 | Booked
+Dr Sara | 2026-12-06 | Done
+Dr Khan | 2026-12-07 | Booked
+Dr Ahmed | 2026-12-08 | Cancelled
+(4 rows)
+
+============================================================
+JOIN - Patient aur bill
+------------------------------------------------------------
+SELECT patients.patient_name, bills.amount, bills.payment_status
+FROM patients
+INNER JOIN bills ON patients.patient_id = bills.patient_id
+
+OUTPUT:
+patient_name | amount | payment_status
+Ali | 2000 | Paid
+Sara | 1500 | Pending
+Ahmed | 2500 | Paid
+(3 rows)
+
+============================================================
+LEFT JOIN - Patient aur appointment date
+------------------------------------------------------------
+SELECT patients.patient_name, appointments.appointment_date
+FROM patients
+LEFT JOIN appointments ON patients.patient_id = appointments.patient_id
+
+OUTPUT:
+patient_name | appointment_date
+Ali | 2026-12-05
+Sara | 2026-12-06
+Ahmed | 2026-12-07
+Hina | 2026-12-08
+(4 rows)
+
+============================================================
+Report - Booked appointments
+------------------------------------------------------------
+SELECT * FROM appointments WHERE status = 'Booked'
+
+OUTPUT:
+appointment_id | patient_id | doctor_id | appointment_date | status
+1 | 1 | 1 | 2026-12-05 | Booked
+3 | 3 | 1 | 2026-12-07 | Booked
+(2 rows)
+
+============================================================
+Report - Paid bills
+------------------------------------------------------------
+SELECT * FROM bills WHERE payment_status = 'Paid'
+
+OUTPUT:
+bill_id | patient_id | bill_date | amount | payment_status
+1 | 1 | 2026-12-05 | 2000 | Paid
+3 | 3 | 2026-12-07 | 2500 | Paid
+(2 rows)
+
+============================================================
+Report - Har doctor ki appointments
+------------------------------------------------------------
+SELECT doctor_id, COUNT(*) AS total_appointments
+FROM appointments GROUP BY doctor_id
+
+OUTPUT:
+doctor_id | total_appointments
+1 | 2
+2 | 1
+3 | 1
+(3 rows)
+
+============================================================
+Report - Kam quantity wali medicines
+------------------------------------------------------------
+SELECT * FROM medicines WHERE quantity < 50
+
+OUTPUT:
+medicine_id | medicine_name | price | quantity | expiry_date
+2 | Syrup A | 150 | 40 | 2027-08-31
+(1 rows)
+
+============================================================
+Project complete. Oracle ke liye Hospital_SQL_Oracle_5_Tables.sql
+ko Oracle Live SQL / SQL Developer mein run karein.
+Apni query chalane ke liye app.py mein YOUR_QUERY likh dein.
+
+Apni SQL query likhein (band karne ke liye exit): 
