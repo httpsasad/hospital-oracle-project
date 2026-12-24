@@ -3,6 +3,12 @@
 Simple SQL project, sirf 5 tables, har table mein 5 attributes.
 XAMPP/MySQL version ko Oracle mein convert kiya gaya hai.
 
+## Screenshots
+
+![Program output — tables created and DQL queries (demo data)](screenshots/01-program-output-tables-and-dql.png)
+![Program output — UPDATE/DELETE and JOIN queries (demo data)](screenshots/02-program-output-update-delete-join.png)
+![Program output — report queries (demo data)](screenshots/03-program-output-reports.png)
+
 ## Tables
 Patients, Doctors, Appointments, Medicines, Bills
 
